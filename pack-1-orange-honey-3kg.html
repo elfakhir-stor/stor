@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العرض رقم 1 (باك نيميرو 1): 3 كغ عسل برتقال | مناحل الفاخر</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --success: #16a34a;
+            --success-dark: #15803d;
+            --bg-page: #fcfbfa;
+            --bg-card: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 88px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .brand img { height: 38px; width: auto; }
+
+        .header-actions { display: flex; gap: 8px; }
+
+        .lang-btn, .menu-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .menu-btn { font-size: 18px; line-height: 1; }
+
+        .nav-drawer {
+            display: none;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-drawer.open { display: block; }
+
+        .nav-list {
+            list-style: none;
+            margin: 0 auto;
+            max-width: 680px;
+            padding: 8px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nav-list a:hover { background: #fffbeb; color: var(--primary-dark); }
+
+        .container {
+            max-width: 640px;
+            margin: 20px auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: var(--primary-dark);
+            border: 1px solid #f59e0b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .main-product-hero {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .main-product-hero img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1.product-title {
+            color: var(--primary-dark);
+            text-align: center;
+            margin: 12px 0 8px;
+            font-size: 22px;
+        }
+
+        .price-box {
+            text-align: center;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .old-price {
+            font-size: 16px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--success-dark);
+        }
+
+        .desc-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .sub-heading {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #fef3c7;
+        }
+
+        .extra-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .extra-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .reviews-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .review-card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .review-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .review-caption {
+            font-size: 13px;
+            color: #374151;
+            margin: 0;
+        }
+
+        .form-group { margin-bottom: 14px; }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--primary);
+            background: #fffbeb;
+            color: var(--primary-dark);
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .qty-value {
+            min-width: 48px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .summary-box {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            margin: 18px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--success);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover:not(:disabled) { background: var(--success-dark); }
+        .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        .status-msg {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-success { background: #dcfce7; color: #166534; display: block; }
+        .status-error { background: #fee2e2; color: #991b1b; display: block; }
+
+        .floating-cta {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 560px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 8px 24px rgba(180, 83, 9, 0.35);
+            animation: pulseCta 1.8s infinite;
+            z-index: 999;
+        }
+
+        .timer-badge {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            direction: ltr;
+        }
+
+        @keyframes pulseCta {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.02); }
+        }
+    </style>
+</head>
+<body id="top">
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <img src="01.svg" alt="مناحل الفاخر">
+            <span id="brandName">مناحل الفاخر</span>
+        </a>
+        <div class="header-actions">
+            <button type="button" class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+            <button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+        </div>
+    </div>
+    <nav class="nav-drawer" id="navDrawer">
+        <ul class="nav-list">
+            <li><a href="index.html" id="navHome">الصفحة الرئيسية</a></li>
+            <li><a href="index.html#products-section" id="navProducts">المنتجات والعروض</a></li>
+            <li><a href="index.html#about-section" id="navAbout">من نحن</a></li>
+            <li><a href="index.html#contact-section" id="navContact">اتصل بنا</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="main-product-hero">
+        <span class="offer-badge" id="offerBadge">🔥 عرض خاص وحصري — العرض رقم 1 (باك نيميرو 1)</span>
+        <img src="WhatsApp Image 2026-10-18 at 13.08.12.jpeg" alt="العرض رقم 1 (باك نيميرو 1): 3 كغ عسل برتقال">
+    </div>
+
+    <h1 class="product-title" id="productTitle">العرض رقم 1 (باك نيميرو 1): 3 كغ عسل برتقال</h1>
+
+    <div class="price-box">
+        <span class="old-price" id="oldPriceDisplay">12,000 دج</span>
+        <span class="new-price" id="unitPriceDisplay">10,000 دج</span>
+    </div>
+
+    <div class="desc-box" id="productDesc">
+        باك نيميرو 1 يحتوي على 3 كيلوغرام من عسل البرتقال الطبيعي بسعر حصري 10,000 دج بدلاً من 12,000 دج، مع الدفع عند الاستلام.
+    </div>
+
+    <h2 class="sub-heading" id="extraGalleryTitle">صور من العرض</h2>
+    <div class="extra-gallery">
+        <img src="WhatsApp Image 2026-10-18 at 13.08.12.jpeg" alt="صورة إضافية 1">
+        <img src="WhatsApp Image 2026-10-18 at 13.08.12.jpeg" alt="صورة إضافية 2">
+    </div>
+
+    <h2 class="sub-heading" id="reviewsTitle">آراء وردود الزبائن</h2>
+    <div class="reviews-gallery">
+        <div class="review-card">
+            <img src="WhatsApp Image 2026-10-18 at 13.08.12.jpeg" alt="رأي زبون 1">
+            <p class="review-caption" id="rev1">عسل برتقال طبيعي ونكهة مميزة، والباك 3 كغ اقتصادي جداً للعائلة.</p>
+        </div>
+        <div class="review-card">
+            <img src="WhatsApp Image 2026-10-18 at 13.08.12.jpeg" alt="رأي زبون 2">
+            <p class="review-caption" id="rev2">وصول الطلب في الوقت المحدد وتغليف محكم، تجربة موثوقة.</p>
+        </div>
+    </div>
+
+    <h2 class="sub-heading" id="orderFormTitle">أطلب العرض الآن (الدفع عند الاستلام)</h2>
+
+    <form id="orderForm" novalidate>
+        <div class="form-group">
+            <label for="fullName" id="labelName">الاسم واللقب</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="مثال: كريم بن علي">
+        </div>
+
+        <div class="form-group">
+            <label for="phone" id="labelPhone">رقم الهاتف (05 / 06 / 07)</label>
+            <input type="tel" id="phone" name="phone" required maxlength="10" placeholder="0550123456">
+        </div>
+
+        <div class="form-group">
+            <label for="wilaya" id="labelWilaya">الولاية</label>
+            <select id="wilaya" name="wilaya" required>
+                <option value="">-- اختر الولاية --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="commune" id="labelCommune">البلدية</label>
+            <input type="text" id="commune" name="commune" required placeholder="أدخل اسم البلدية">
+        </div>
+
+        <div class="form-group">
+            <label id="labelQty">الكمية والعدد</label>
+            <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+                <span class="qty-value" id="qtyDisplay">1</span>
+                <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="deliveryType" id="labelDelivery">نوع التوصيل</label>
+            <select id="deliveryType" name="deliveryType" required>
+                <option value="إلى المنزل">إلى المنزل (Domicile)</option>
+                <option value="إلى المكتب">إلى المكتب (Stop Desk)</option>
+            </select>
+        </div>
+
+        <div class="summary-box">
+            <div class="summary-row">
+                <span id="subtotalLabel">سعر الباقات:</span>
+                <span id="subtotalVal">10,000 دج</span>
+            </div>
+            <div class="summary-row">
+                <span id="shippingLabel">سعر التوصيل:</span>
+                <span id="shippingVal">0 دج</span>
+            </div>
+            <div class="summary-total">
+                <span id="totalLabel">المجموع الكلي:</span>
+                <span id="totalVal">10,000 دج</span>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب الآن</button>
+        <div id="statusMsg" class="status-msg"></div>
+    </form>
+</div>
+
+<a href="#orderForm" class="floating-cta" id="floatingCta">
+    <span id="floatingText">🍯 اطلب العرض قبل انتهاء المهلة</span>
+    <span class="timer-badge" id="countdownTimer">14:59</span>
+</a>
+
+<script>
+    // متغيرات المنتج/العرض — عدّل هذه القيم فقط عند نسخ القالب لمنتج أو عرض آخر
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyrB1M2bSdWHNU-IQ0roYwpgixQ9VdrfiUiha1w630xf3UITkv5jyyP8KwO9HQSLuzXcQ/exec";
+    const PRODUCT_NAME = "العرض رقم 1 (باك نيميرو 1): 3 كغ عسل برتقال";
+    const UNIT_PRICE = 10000;
+    const COOLDOWN_MS = 60 * 1000;
+
+    // أسعار التوصيل المعتمدة من Word Express / Ecotrack [الولاية، منزل، مكتب]
+    const WILAYAS_SHIPPING = [
+        ["01 - أدرار (Adrar)", 1400, 1100],
+        ["02 - الشلف (Chlef)", 850, 450],
+        ["03 - الأغواط (Laghouat)", 1000, 700],
+        ["04 - أم البواقي (Oum El Bouaghi)", 850, 500],
+        ["05 - باتنة (Batna)", 850, 500],
+        ["06 - بجاية (Béjaïa)", 850, 500],
+        ["07 - بسكرة (Biskra)", 950, 600],
+        ["08 - بشار (Béchar)", 1400, 1100],
+        ["09 - البليدة (Blida)", 850, 450],
+        ["10 - البويرة (Bouira)", 850, 450],
+        ["11 - تمنراست (Tamanrasset)", 1800, 1400],
+        ["12 - تبسة (Tébessa)", 950, 600],
+        ["13 - تلمسان (Tlemcen)", 850, 500],
+        ["14 - تيارت (Tiaret)", 850, 500],
+        ["15 - تيزي وزو (Tizi Ouzou)", 850, 450],
+        ["16 - الجزائر (Alger)", 700, 450],
+        ["17 - الجلفة (Djelfa)", 900, 600],
+        ["18 - جيجل (Jijel)", 850, 500],
+        ["19 - سطيف (Sétif)", 500, 400],
+        ["20 - سعيدة (Saïda)", 900, 600],
+        ["21 - سكيكدة (Skikda)", 850, 500],
+        ["22 - سيدي بلعباس (Sidi Bel Abbès)", 850, 500],
+        ["23 - عنابة (Annaba)", 850, 500],
+        ["24 - قالمة (Guelma)", 900, 600],
+        ["25 - قسنطينة (Constantine)", 850, 450],
+        ["26 - المدية (Médéa)", 850, 450],
+        ["27 - مستغانم (Mostaganem)", 850, 500],
+        ["28 - المسيلة (M'Sila)", 850, 500],
+        ["29 - معسكر (Mascara)", 900, 600],
+        ["30 - ورقلة (Ouargla)", 1100, 800],
+        ["31 - وهران (Oran)", 850, 450],
+        ["32 - البيض (El Bayadh)", 1100, 800],
+        ["33 - إليزي (Illizi)", 2000, 1700],
+        ["34 - برج بوعريريج (Bordj Bou Arreridj)", 850, 450],
+        ["35 - بومرداس (Boumerdès)", 850, 450],
+        ["36 - الطارف (El Tarf)", 950, 600],
+        ["37 - تندوف (Tindouf)", 1800, 1400],
+        ["38 - تيسمسيلت (Tissemsilt)", 850, 500],
+        ["39 - الوادي (El Oued)", 1100, 800],
+        ["40 - خنشلة (Khenchela)", 900, 600],
+        ["41 - سوق أهراس (Souk Ahras)", 900, 600],
+        ["42 - تيبازة (Tipaza)", 850, 450],
+        ["43 - ميلة (Mila)", 850, 500],
+        ["44 - عين الدفلى (Aïn Defla)", 850, 450],
+        ["45 - النعامة (Naâma)", 1100, 800],
+        ["46 - عين تموشنت (Aïn Témouchent)", 900, 600],
+        ["47 - غرداية (Ghardaïa)", 1100, 800],
+        ["48 - غليزان (Relizane)", 850, 500],
+        ["49 - تيميمون (Timimoun)", 1400, 1100],
+        ["51 - أولاد جلال (Ouled Djellal)", 1000, 700],
+        ["52 - بني عباس (Beni Abbes)", 1400, 1100],
+        ["53 - إن صالح (In Salah)", 1400, 1100],
+        ["54 - إن قزام (In Guezzam)", 2000, 1700],
+        ["55 - تقرت (Touggourt)", 1100, 800],
+        ["56 - جانت (Djanet)", 2000, 1700],
+        ["57 - المغير (El M'Ghair)", 1100, 800],
+        ["58 - المنيعة (El Meniaa)", 1300, 1000]
+    ];
+
+    let quantity = 1;
+    let currentLang = "ar";
+
+    const wilayaSelect = document.getElementById("wilaya");
+    const deliverySelect = document.getElementById("deliveryType");
+
+    WILAYAS_SHIPPING.forEach(([name, homePrice, deskPrice]) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.dataset.home = homePrice;
+        opt.dataset.desk = deskPrice;
+        opt.textContent = name;
+        wilayaSelect.appendChild(opt);
+    });
+
+    function formatDzd(num) {
+        return Number(num || 0).toLocaleString("en-US") + (currentLang === "ar" ? " دج" : " DZD");
+    }
+
+    function updateSummary() {
+        const selectedOpt = wilayaSelect.options[wilayaSelect.selectedIndex];
+        let shipping = 0;
+
+        if (selectedOpt && selectedOpt.value) {
+            const isDesk = deliverySelect.value === "إلى المكتب" || deliverySelect.value === "Stop Desk";
+            shipping = Number(isDesk ? selectedOpt.dataset.desk : selectedOpt.dataset.home) || 0;
+        }
+
+        const subtotal = UNIT_PRICE * quantity;
+        const total = subtotal + shipping;
+
+        document.getElementById("qtyDisplay").textContent = quantity;
+        document.getElementById("subtotalVal").textContent = formatDzd(subtotal);
+        document.getElementById("shippingVal").textContent = formatDzd(shipping);
+        document.getElementById("totalVal").textContent = formatDzd(total);
+        return { subtotal, shipping, total };
+    }
+
+    function changeQty(delta) {
+        quantity = Math.max(1, quantity + delta);
+        updateSummary();
+    }
+
+    wilayaSelect.addEventListener("change", updateSummary);
+    deliverySelect.addEventListener("change", updateSummary);
+
+    function showStatus(type, text) {
+        const box = document.getElementById("statusMsg");
+        box.className = "status-msg " + (type === "success" ? "status-success" : "status-error");
+        box.textContent = text;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const lastOrderTime = Number(localStorage.getItem("elfakhir_last_order") || 0);
+        if (Date.now() - lastOrderTime < COOLDOWN_MS) {
+            showStatus(
+                "error",
+                currentLang === "ar"
+                    ? "تم تسجيل طلبك مؤخراً. يرجى الانتظار دقيقة قبل إرسال طلب جديد."
+                    : "Your order was just submitted. Please wait a minute before sending another."
+            );
+            return;
+        }
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const wilaya = wilayaSelect.value;
+        const commune = document.getElementById("commune").value.trim();
+        const deliveryType = deliverySelect.value;
+
+        if (!fullName || fullName.length < 2) {
+            showStatus("error", currentLang === "ar" ? "يرجى إدخال الاسم واللقب." : "Please enter your full name.");
+            return;
+        }
+
+        if (!/^(05|06|07)\d{8}$/.test(phone)) {
+            showStatus(
+                "error",
+                currentLang === "ar"
+                    ? "يرجى إدخال رقم هاتف جزائري صحيح من 10 أرقام يبدأ بـ 05 أو 06 أو 07."
+                    : "Please enter a valid 10-digit Algerian phone number starting with 05, 06, or 07."
+            );
+            return;
+        }
+
+        if (!wilaya) {
+            showStatus("error", currentLang === "ar" ? "يرجى اختيار الولاية." : "Please select your wilaya.");
+            return;
+        }
+
+        if (!commune) {
+            showStatus("error", currentLang === "ar" ? "يرجى إدخال البلدية." : "Please enter your commune.");
+            return;
+        }
+
+        const { total } = updateSummary();
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === "ar" ? "جاري إرسال الطلب..." : "Sending order...";
+
+        const payload = {
+            product: PRODUCT_NAME,
+            fullName: fullName,
+            phone: phone,
+            wilaya: wilaya,
+            commune: commune,
+            deliveryType: deliveryType,
+            quantity: quantity,
+            total: total
+        };
+
+        try {
+            await fetch(WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+
+            localStorage.setItem("elfakhir_last_order", String(Date.now()));
+            showStatus(
+                "success",
+                currentLang === "ar"
+                    ? "تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التوصيل."
+                    : "Your order has been received! We will contact you shortly to confirm delivery."
+            );
+            this.reset();
+            quantity = 1;
+            updateSummary();
+        } catch (err) {
+            showStatus(
+                "error",
+                currentLang === "ar"
+                    ? "حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى."
+                    : "An error occurred while sending. Please try again."
+            );
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = currentLang === "ar" ? "تأكيد الطلب الآن" : "Confirm Order Now";
+        }
+    });
+
+    let remainingSeconds = 15 * 60 - 1;
+    setInterval(() => {
+        if (remainingSeconds <= 0) remainingSeconds = 15 * 60;
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+        const s = String(remainingSeconds % 60).padStart(2, "0");
+        document.getElementById("countdownTimer").textContent = `${m}:${s}`;
+        remainingSeconds--;
+    }, 1000);
+
+    function toggleMenu() {
+        document.getElementById("navDrawer").classList.toggle("open");
+    }
+
+    function toggleLanguage() {
+        currentLang = currentLang === "ar" ? "en" : "ar";
+        const isEn = currentLang === "en";
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+        document.getElementById("langToggle").textContent = isEn ? "AR" : "EN";
+        document.getElementById("brandName").textContent = isEn ? "Al-Fakhir Apiaries" : "مناحل الفاخر";
+        document.getElementById("navHome").textContent = isEn ? "Home" : "الصفحة الرئيسية";
+        document.getElementById("navProducts").textContent = isEn ? "Products & Offers" : "المنتجات والعروض";
+        document.getElementById("navAbout").textContent = isEn ? "About Us" : "من نحن";
+        document.getElementById("navContact").textContent = isEn ? "Contact Us" : "اتصل بنا";
+        document.getElementById("offerBadge").textContent = isEn
+            ? "🔥 Special Offer — Pack No. 1"
+            : "🔥 عرض خاص وحصري — العرض رقم 1 (باك نيميرو 1)";
+        document.getElementById("productTitle").textContent = isEn
+            ? "Offer #1 (Pack No. 1): 3 kg Orange Honey"
+            : "العرض رقم 1 (باك نيميرو 1): 3 كغ عسل برتقال";
+        document.getElementById("oldPriceDisplay").textContent = isEn ? "12,000 DZD" : "12,000 دج";
+        document.getElementById("unitPriceDisplay").textContent = isEn ? "10,000 DZD" : "10,000 دج";
+        document.getElementById("productDesc").textContent = isEn
+            ? "Pack No. 1 includes 3 kg of natural orange honey for 10,000 DZD instead of 12,000 DZD, with Cash on Delivery."
+            : "باك نيميرو 1 يحتوي على 3 كيلوغرام من عسل البرتقال الطبيعي بسعر حصري 10,000 دج بدلاً من 12,000 دج، مع الدفع عند الاستلام.";
+        document.getElementById("extraGalleryTitle").textContent = isEn ? "Offer Photos" : "صور من العرض";
+        document.getElementById("reviewsTitle").textContent = isEn ? "Customer Reviews" : "آراء وردود الزبائن";
+        document.getElementById("orderFormTitle").textContent = isEn
+            ? "Order Now (Cash on Delivery)"
+            : "أطلب العرض الآن (الدفع عند الاستلام)";
+        document.getElementById("labelName").textContent = isEn ? "Full Name" : "الاسم واللقب";
+        document.getElementById("labelPhone").textContent = isEn ? "Phone Number (05 / 06 / 07)" : "رقم الهاتف (05 / 06 / 07)";
+        document.getElementById("labelWilaya").textContent = isEn ? "Wilaya" : "الولاية";
+        document.getElementById("labelCommune").textContent = isEn ? "Commune" : "البلدية";
+        document.getElementById("labelQty").textContent = isEn ? "Quantity" : "الكمية والعدد";
+        document.getElementById("labelDelivery").textContent = isEn ? "Delivery Type" : "نوع التوصيل";
+        document.getElementById("subtotalLabel").textContent = isEn ? "Subtotal:" : "سعر الباقات:";
+        document.getElementById("shippingLabel").textContent = isEn ? "Shipping:" : "سعر التوصيل:";
+        document.getElementById("totalLabel").textContent = isEn ? "Total:" : "المجموع الكلي:";
+        document.getElementById("submitBtn").textContent = isEn ? "Confirm Order Now" : "تأكيد الطلب الآن";
+        document.getElementById("floatingText").textContent = isEn
+            ? "🍯 Order before offer ends"
+            : "🍯 اطلب العرض قبل انتهاء المهلة";
+
+        updateSummary();
+    }
+
+    updateSummary();
+</script>
+
+</body>
+</html>
